@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Telegram Chat Radar</title><link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header><div><strong>Telegram Chat Radar</strong><p>Read-only group monitoring on your own Telegram account</p></div><span id="status">Connecting…</span></header>
+  <main>
+    <section class="panel"><h1>Monitoring</h1><p>Scans start from the moment each group is added. The app does not join groups or send messages to them.</p>
+      <div class="row"><label><input id="enabled" type="checkbox"> Run scheduled scans</label><label>Interval in minutes <input id="interval" type="number" min="1" max="1440" value="10"></label><button id="save-settings">Save</button><button id="run-now" class="secondary">Scan now</button></div>
+    </section>
+    <section class="grid">
+      <article class="panel"><h2>Groups</h2><form id="add-chat"><label>Connected account<select id="account" required></select></label><label>Group username, ID, or public link<input id="target" maxlength="200" placeholder="@public_group" required></label><label>Group type<select id="category"><option value="end_users">General</option><option value="realtors">Real estate</option></select></label><button>Add group</button></form><div id="chats"></div></article>
+      <article class="panel"><h2>Match criteria</h2><p>One phrase per line. Matching ignores case, repeated spaces, and ё/е. Matches are whole words or phrases.</p><label>Triggers<textarea id="triggers" rows="7" placeholder="looking for an apartment&#10;ищу квартиру"></textarea></label><label>Exclude if any stop phrase is present<textarea id="stops" rows="5" placeholder="for sale&#10;продаю"></textarea></label><button id="save-rules">Save criteria</button></article>
+    </section>
+    <section class="panel"><div class="row"><h2>Matches</h2><button id="refresh" class="secondary">Refresh</button></div><div id="hits"></div></section>
+    <footer>Messages and account sessions are stored locally in the data directory. Use only in groups you are authorized to monitor.</footer>
+  </main>
+</body>
+</html>
